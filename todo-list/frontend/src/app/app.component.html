@@ -1,0 +1,19 @@
+<div style="width:500px;margin:auto;padding-top:40px">
+
+  <h2>To-Do List</h2>
+
+  <input [(ngModel)]="novaTarefa" placeholder="Nova tarefa">
+  <button (click)="adicionar()">Adicionar</button>
+
+  <ul>
+    <li *ngFor="let t of tarefas">
+      <span [style.text-decoration]="t.concluida ? 'line-through' : 'none'">
+        {{ t.nome }}
+      </span>
+
+      <button (click)="concluir(t.id)">Concluir</button>
+      <button (click)="excluir(t.id)">Excluir</button>
+    </li>
+  </ul>
+
+</div>
